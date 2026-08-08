@@ -1,0 +1,231 @@
+:root {
+  --bg-primary: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-surface-hover: #334155;
+  --bg-muted: #0b1120;
+  
+  --border-color: #334155;
+  --border-light: #475569;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-primary: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-subtle: rgba(59, 130, 246, 0.15);
+
+  --status-open-bg: rgba(59, 130, 246, 0.15);
+  --status-open-text: #60a5fa;
+
+  --status-progress-bg: rgba(245, 158, 11, 0.15);
+  --status-progress-text: #fbbf24;
+
+  --status-completed-bg: rgba(34, 197, 94, 0.15);
+  --status-completed-text: #4ade80;
+
+  --status-critical-bg: rgba(239, 68, 68, 0.15);
+  --status-critical-text: #f87171;
+
+  --font-en-stylish: "Century", Georgia, serif;
+  --font-en-technical: Consolas, "Console", "Courier New", monospace;
+  --font-en-chat: "Comic Sans MS", "MV Boli", cursive;
+  --font-en-login: "Segoe Script", "Brush Script MT", cursive;
+  --font-fa-stylish: Calibri, Tahoma, sans-serif;
+  --font-fa-chat: Calibri, Tahoma, sans-serif;
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+  --header-height: 60px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+/* Font Helper Classes */
+.font-display-en {
+  font-family: var(--font-en-stylish);
+}
+.font-tech-en {
+  font-family: var(--font-en-technical);
+}
+.font-chat-en {
+  font-family: var(--font-en-chat);
+}
+.font-login-en {
+  font-family: var(--font-en-login);
+}
+.font-display-fa {
+  font-family: var(--font-fa-stylish);
+}
+.font-chat-fa {
+  font-family: var(--font-fa-chat);
+}
+
+/* Shared Card / Box */
+.mapos-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.mapos-box-hover {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.mapos-box-hover:hover {
+  border-color: var(--border-light);
+  background-color: var(--bg-surface-hover);
+}
+
+/* Inputs & Form Elements */
+.mapos-input, .mapos-select, .mapos-textarea {
+  width: 100%;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.mapos-input:focus, .mapos-select:focus, .mapos-textarea:focus {
+  border-color: var(--accent-primary);
+}
+
+/* Buttons */
+.mapos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.mapos-btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+.mapos-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+.mapos-btn-secondary {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.mapos-btn-secondary:hover {
+  border-color: var(--border-light);
+  background-color: #475569;
+}
+.mapos-btn-danger {
+  background-color: var(--status-critical-bg);
+  color: var(--status-critical-text);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.mapos-btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+}
+.mapos-btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* Badges */
+.mapos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mapos-badge-blue {
+  background-color: var(--status-open-bg);
+  color: var(--status-open-text);
+}
+.mapos-badge-amber {
+  background-color: var(--status-progress-bg);
+  color: var(--status-progress-text);
+}
+.mapos-badge-green {
+  background-color: var(--status-completed-bg);
+  color: var(--status-completed-text);
+}
+.mapos-badge-red {
+  background-color: var(--status-critical-bg);
+  color: var(--status-critical-text);
+}
+
+/* Modals & Backdrop */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Toast Container */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Scrim */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  z-index: 40;
+}
